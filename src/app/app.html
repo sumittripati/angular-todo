@@ -1,0 +1,30 @@
+<div>
+  <div>
+    <input type="text" placeholder="Search task..." [(ngModel)]="searchText">
+    <select [(ngModel)]="filterStatus">
+  <option value="all">All</option>
+  <option value="initial">Initial</option>
+  <option value="pending">Pending</option>
+  <option value="done">Done</option>
+</select>
+    <form (submit)="addTask($event)"> <!--    ya <form (ngSubmit)="addTask()"></form> -->
+      <input type="text" [(ngModel)]="task" name="task">
+      <select [(ngModel)]="status" name="status">
+        <option value="initial">Initial</option>
+        <option value="pending">Pending</option>
+        <option value="done">Done</option>
+      </select>
+      <button type="submit">add</button>
+    </form>
+  </div>
+  <div>
+    <h1>Task Data</h1>
+    <ul>
+      <li *ngFor="let item of searchItem(); trackBy: trackByfn">
+       <span> {{item.task}}</span> and Status: <span>{{item.status}}</span>
+       <button (click)="updateTask(item)">Edit Task</button>
+       <button (click)="deletBtn(item.id)">Delete Task</button>
+      </li>
+    </ul>
+  </div>
+</div>
